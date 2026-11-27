@@ -71,6 +71,9 @@ The following tutorials help you set up and manage data streams with data stream
 * Retention settings for data streams can be configured both individually, at the data stream level, and globally, for all data streams in a cluster. To learn more, refer to [](/manage-data/lifecycle/data-stream/tutorial-data-stream-retention.md).
 * To migrate an existing {{ilm-init}} managed data stream to data stream lifecycle, follow the steps in [](data-stream/tutorial-migrate-ilm-managed-data-stream-to-data-stream-lifecycle.md).
 * {applies_to}`stack: ga 9.5+` {applies_to}`serverless: unavailable` To move older backing indices to {{search-snaps}}, refer to [](/manage-data/lifecycle/data-stream/dlm-searchable-snapshots.md).
+* For a data stream with no lifecycle of its own, {{es}} still applies a default:
+  * {applies_to}`stack: ga 9.6+` A {{tsds-init}} gets a [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-default-lifecycle.md).
+  * {applies_to}`serverless: ga` Any new data stream gets a [default data stream lifecycle](/manage-data/lifecycle/data-stream/dlm-default-lifecycle.md#default-lifecycle-serverless).
 
 ::::{note}
 Updating the data stream lifecycle of an existing data stream is different from updating the settings or the mapping, because it is applied on the data stream level and not on the individual backing indices.
