@@ -211,6 +211,10 @@ GET my-data-stream-test/_lifecycle/explain
 ::::
 
 ## Turn off the lifecycle [delete-lifecycle]
+```{applies_to}
+stack: ga
+serverless: unavailable
+```
 
 To stop data stream lifecycle from managing a data stream, use the {{es}} [lifecycle API]({{es-apis}}operation/operation-indices-put-data-lifecycle):
 <!--
@@ -278,7 +282,7 @@ These APIs do not change the [failure store lifecycle](/manage-data/data-store/d
 You can use the [explain API]({{es-apis}}operation/operation-indices-explain-data-lifecycle) to get lifecycle information for each backing index.
 
 :::{tip}
-:applies_to: {"stack": "ga 9.6+", "serverless": "unavailable"}
+:applies_to: {"stack": "ga 9.6+"}
 Use the [delete lifecycle API]({{es-apis}}operation/operation-indices-delete-data-lifecycle) when you want an existing {{tsds}} to use the [minimum lifecycle](/manage-data/lifecycle/data-stream/dlm-default-lifecycle.md#minimum-data-stream-lifecycle).
 :::
 
