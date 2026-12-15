@@ -1,18 +1,22 @@
 ---
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/enrich-setup.html
+description: "Set up an enrich processor in an ingest pipeline with source indices, an enrich policy, and an enrich index."
 applies_to:
   stack: ga
   serverless: ga
 products:
   - id: elasticsearch
+type: how-to
 ---
 
 # Set up an enrich processor [enrich-setup]
 
-To set up an enrich processor, follow these steps:
+Create an ingest pipeline that adds data from existing indices to incoming documents. You do that by adding an [enrich processor](elasticsearch://reference/enrich-processor/enrich-processor.md) to the pipeline. The processor uses an enrich policy to match incoming documents and copy fields from an enrich index.
 
-1. Check the [prerequisites](#enrich-prereqs).
+To set up the processor, follow these steps:
+
+1. Check [prerequisites](#enrich-prereqs).
 2. [Add enrich data](#create-enrich-source-index).
 3. [Create an enrich policy](#create-enrich-policy).
 4. [Execute the enrich policy](#execute-enrich-policy).
@@ -30,14 +34,14 @@ We do not recommend using the enrich processor to append real-time data. The enr
 
 ::::
 
-
-
-### Prerequisites [enrich-prereqs]
+## Before you begin [enrich-prereqs]
 
 To use enrich policies, you must have:
 
 * `read` index privileges for any indices used
 * The `enrich_user` [built-in role](elasticsearch://reference/elasticsearch/roles.md)
+
+If you need an overview of source indices, enrich policies, enrich fields, and enrich indices, go to [](/manage-data/ingest/transform-enrich/data-enrichment.md).
 
 ## Add enrich data [create-enrich-source-index]
 
@@ -56,8 +60,6 @@ After adding enrich data to your source indices, use the [create enrich policy A
 Once created, you can’t update or change an enrich policy. See [Update an enrich policy](#update-enrich-policies).
 
 ::::
-
-
 
 ## Execute the enrich policy [execute-enrich-policy]
 
@@ -176,5 +178,11 @@ The enrich policy executor supports the following node settings:
 
 `enrich.max_concurrent_policy_executions`
 :   Maximum number of enrich policies to run concurrently. Defaults to `50`.
+
+## Related pages [enrich-setup-related]
+
+* [Data enrichment](/manage-data/ingest/transform-enrich/data-enrichment.md)
+* [Enrich processor](elasticsearch://reference/enrich-processor/enrich-processor.md)
+* [Combine data from multiple indices with `ENRICH`](elasticsearch://reference/query-languages/esql/esql-enrich-data.md)
 
 

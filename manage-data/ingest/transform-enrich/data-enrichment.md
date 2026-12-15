@@ -2,11 +2,13 @@
 mapped_pages:
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/ingest-enriching-data.html
   - https://www.elastic.co/guide/en/elasticsearch/reference/current/index-mgmt.html#manage-enrich-policies
+description: "Add data from existing indices to incoming documents with enrich policies. Match on values, ranges, or geolocation, then reuse the same policy from ingest pipelines or ES|QL."
 applies_to:
   stack: ga
   serverless: ga
 products:
   - id: elasticsearch
+type: overview
 ---
 
 # Data enrichment
@@ -71,7 +73,9 @@ Enrich indices contain enrich data from source indices but have a few special pr
 
 ## Manage enrich policies [manage-enrich-policies]
 
-Use the **Enrich Policies** view to add data from your existing indices to incoming documents during ingest. An enrich policy contains:
+You can create and manage enrich policies with the [enrich policy APIs]({{es-apis}}operation/operation-enrich-put-policy) or in {{kib}}.
+
+In {{kib}}, open **Index Management** and use the **Enrich Policies** view. An enrich policy contains:
 
 * The policy type that determines how the policy matches the enrich data to incoming documents
 * The source indices that store enrich data as documents
@@ -88,8 +92,14 @@ When creating an enrich policy, the UI walks you through the configuration setup
 
 When executed, an enrich policy uses enrich data from the policy’s source indices to create a streamlined system index called the enrich index. The policy uses this index to match and enrich incoming documents.
 
-Check out these examples:
+## Next steps [data-enrichment-next-steps]
 
+* [Set up an enrich processor](/manage-data/ingest/transform-enrich/set-up-an-enrich-processor.md)
 * [Example: Enrich your data based on geolocation](/manage-data/ingest/transform-enrich/example-enrich-data-based-on-geolocation.md)
 * [Example: Enrich your data based on exact values](/manage-data/ingest/transform-enrich/example-enrich-data-based-on-exact-values.md)
 * [Example: Enrich your data by matching a value to a range](/manage-data/ingest/transform-enrich/example-enrich-data-by-matching-value-to-range.md)
+
+## Related pages [data-enrichment-related]
+
+* [Enrich processor](elasticsearch://reference/enrich-processor/enrich-processor.md)
+* [Combine data from multiple indices with `ENRICH`](elasticsearch://reference/query-languages/esql/esql-enrich-data.md)
